@@ -2,8 +2,8 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 // Importa os Layouts e Componentes
-import Layout from './components/Layout';
-import PrivateRoute from './components/PrivateRoute'; // <-- IMPORTA O NOSSO PORTEIRO
+import Layout from './components/layout/Layout';
+import PrivateRoute from './components/common/PrivateRoute'; // <-- IMPORTA O NOSSO PORTEIRO
 
 // Importa as Páginas
 import HomePage from './pages/HomePage';
@@ -11,7 +11,7 @@ import AuthPage from './pages/AuthPage';
 import FichasPage from './pages/FichasPage';
 import DetalheFichaPage from './pages/DetalheFichaPage';
 import NovaFichaPage from './pages/NovaFichaPage';
-import CampanhasPage from './pages/campanhasPage';
+import CampanhasPage from './pages/CampanhasPage';
 import EmBrevePage from './pages/EmBrevePage';
 
 

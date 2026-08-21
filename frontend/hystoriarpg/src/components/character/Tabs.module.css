@@ -1,0 +1,403 @@
+.tabContent {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tabTitle {
+  font-family: var(--font-primary);
+  color: var(--secondary-color);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Attacks Tab */
+.weaponsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.weaponCard, .unarmedCard {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weaponInfo h3 {
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-primary);
+}
+
+.weaponInfo span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.rollButton {
+  background: var(--primary-color);
+  color: var(--text-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1.5rem;
+  font-family: var(--font-secondary);
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.rollButton:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(188, 30, 30, 0.4);
+}
+
+/* Features Tab */
+.featuresList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.featureItem {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.featureItem.expanded {
+  border-color: var(--primary-color);
+}
+
+.featureHeader {
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.featureHeader:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.featureTitleGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.featureName {
+  margin: 0;
+  font-family: var(--font-primary);
+  color: var(--text-primary);
+}
+
+.featureSource {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.expandIcon {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.featureBody {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+}
+
+/* Spells Tab */
+.spellsHeader {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 2rem;
+}
+
+.statBox {
+  text-align: center;
+  background: var(--bg-dark);
+  padding: 1rem 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  margin-bottom: 0.5rem;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.slotsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.slotLevelBox {
+  background: var(--bg-dark);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  flex: 1;
+  min-width: 120px;
+}
+
+.slotLevelLabel {
+  display: block;
+  text-align: center;
+  font-family: var(--font-primary);
+  margin-bottom: 0.5rem;
+}
+
+.slotCheckboxes {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.slotCheckbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--secondary-color);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.slotCheckbox.used {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.spellsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.spellCard {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spellInfo h3 {
+  margin: 0 0 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spellLevel {
+  font-size: 0.8rem;
+  background: var(--primary-dark);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.spellDesc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.castButton {
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+}
+
+.castButton:hover {
+  background: var(--primary-color);
+  color: var(--text-primary);
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  background: var(--surface-light);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--primary-color);
+  text-align: center;
+  max-width: 400px;
+}
+
+.upcastOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.upcastBtn {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.8rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.upcastBtn:hover:not(:disabled) {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.upcastBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cancelBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Inventory Tab */
+.wealthGrid {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.coinBox {
+  flex: 1;
+  background: var(--bg-dark);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.coinLabel {
+  display: block;
+  color: var(--secondary-color);
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.coinInput {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  text-align: center;
+  outline: none;
+}
+
+.inventoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weightTracker {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.encumberedWarning {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.itemsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.itemHeader, .itemRow {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.itemHeader {
+  color: var(--secondary-color);
+  font-weight: bold;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.itemRow {
+  background: var(--bg-dark);
+  border: 1px solid transparent;
+}
+
+.itemRow:hover {
+  border-color: var(--border-color);
+}
+
+.addItemBtn {
+  width: 100%;
+  padding: 1rem;
+  background: transparent;
+  border: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.addItemBtn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}

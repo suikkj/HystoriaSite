@@ -1,0 +1,773 @@
+/* ===================================================
+   DetalheFichaPage – Character Sheet D&D 5e (2024)
+   RPG-themed dark mode design
+   =================================================== */
+
+.fichaContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- BACK LINK ---- */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-gold);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color var(--transition-fast);
+}
+.backLink:hover { color: var(--color-gold-light); }
+
+/* ===================================================
+   HEADER – avatar + name + class/species/bg
+   =================================================== */
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: var(--bg-secondary);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-highlight);
+  box-shadow: var(--shadow-md), inset 0 0 60px rgba(0,0,0,0.35);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.sheetHeader::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  width: 40px; height: 40px;
+  border-top: 2px solid var(--color-gold);
+  border-left: 2px solid var(--color-gold);
+  border-radius: var(--radius-lg) 0 0 0;
+  pointer-events: none;
+}
+.sheetHeader::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; right: -1px;
+  width: 40px; height: 40px;
+  border-bottom: 2px solid var(--color-gold);
+  border-right: 2px solid var(--color-gold);
+  border-radius: 0 0 var(--radius-lg) 0;
+  pointer-events: none;
+}
+
+/* Edit mode global indicator */
+.editing .sheetHeader {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-glow), inset 0 0 60px rgba(214,158,46,0.05);
+}
+
+.avatarContainer {
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--color-gold);
+  box-shadow: var(--shadow-glow);
+}
+.fichaAvatar { width: 100%; height: 100%; object-fit: cover; }
+
+.identity { flex-grow: 1; }
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.characterName {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  color: var(--color-gold-light);
+  margin: 0;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+  line-height: 1.1;
+}
+
+.btnEdit {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.3rem 0.55rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: 1rem;
+  line-height: 1;
+}
+.btnEdit:hover {
+  background: rgba(214, 158, 46, 0.12);
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.btnToggleEdit {
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all var(--transition-fast);
+  margin-left: auto;
+}
+.btnToggleEdit:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.btnToggleEdit.activeEditMode {
+  background: linear-gradient(180deg, var(--color-gold) 0%, #b8860b 100%);
+  border-color: var(--color-gold);
+  color: #000;
+  font-weight: bold;
+  box-shadow: 0 2px 10px rgba(214, 158, 46, 0.3);
+}
+
+.subtext {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.3px;
+}
+
+/* ===================================================
+   EDITABLE FIELDS
+   =================================================== */
+.editableField {
+  border: 1px solid var(--color-gold) !important;
+  animation: editablePulse 2s ease-in-out infinite;
+}
+
+@keyframes editablePulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(214, 158, 46, 0.3); }
+  50% { box-shadow: 0 0 12px rgba(214, 158, 46, 0.5); }
+}
+
+/* ===================================================
+   3-COLUMN GRID  –  Attrs | Skills | Combat
+   =================================================== */
+.coreStatsGrid {
+  display: grid;
+  grid-template-columns: 115px 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  align-items: flex-start;
+}
+
+/* ---- COLUMN 1 – ATTRIBUTES ---- */
+.attributesCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.attributeBox {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  padding: 1.6rem 0.5rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.5), var(--shadow-sm);
+  position: relative;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.attributeBox:hover {
+  border-color: var(--color-gold);
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.5), var(--shadow-glow);
+}
+
+.attrName {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: absolute;
+  top: 6px;
+}
+
+.attrValue {
+  font-family: var(--font-heading);
+  font-size: 2.6rem;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-top: 0.6rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+.attrValue:hover { color: var(--color-gold-light); }
+
+.attrInput {
+  width: 52px;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  margin-top: 0.5rem;
+  padding: 0.1rem;
+  outline: none;
+}
+
+.attrMod {
+  position: absolute;
+  bottom: -14px;
+  background: var(--bg-primary);
+  border: 1px solid var(--color-gold);
+  border-radius: 20px;
+  padding: 0.05rem 0.7rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+  font-family: var(--font-body);
+}
+
+.saveProf {
+  color: var(--color-gold);
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+/* ---- COLUMN 2 – SKILLS ---- */
+.skillsCol {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.3), var(--shadow-md);
+}
+
+.skillsHeader {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--color-gold-light);
+  text-align: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-gold);
+  padding-bottom: 0.5rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.skillsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.skillItem {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+.skillItem:hover { background: rgba(255,255,255,0.03); }
+
+.skillItemClickable {
+  cursor: pointer;
+}
+.skillItemClickable:hover {
+  background: rgba(214, 158, 46, 0.06);
+  border-radius: var(--radius-sm);
+}
+
+.profCircle {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  background: transparent;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+.profCircle.proficient {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 4px rgba(214, 158, 46, 0.4);
+}
+
+.profCircleEditable {
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+.profCircleEditable:hover {
+  transform: scale(1.2);
+  border-color: var(--color-gold);
+}
+
+.skillBonus {
+  font-family: var(--font-body);
+  font-weight: 700;
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.skillName {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.skillAbility {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.skillRollBtn {
+  background: transparent;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: all var(--transition-fast);
+  padding: 0.1rem 0.3rem;
+  border-radius: var(--radius-sm);
+}
+.skillItem:hover .skillRollBtn {
+  opacity: 0.6;
+}
+.skillRollBtn:hover {
+  opacity: 1 !important;
+  background: rgba(214, 158, 46, 0.15);
+  transform: scale(1.2);
+}
+
+/* ---- COLUMN 3 – COMBAT & TABS ---- */
+.combatCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.combatTopRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.combatBox {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0.8rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+  transition: border-color var(--transition-fast);
+}
+.combatBox:hover { border-color: var(--color-gold); }
+
+.combatLabel {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  color: var(--color-gold);
+  margin-bottom: 0.3rem;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.combatValue {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--text-primary);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.combatInput {
+  width: 60px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: 0.15rem;
+  outline: none;
+}
+
+/* ---- HP BAR ---- */
+.hpBox {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+}
+
+.hpHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.5px;
+}
+
+.hpMaxInput {
+  width: 48px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem;
+  outline: none;
+}
+
+.hpBarContainer {
+  height: 18px;
+  background: var(--bg-dark);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+  border: 1px solid var(--border-color);
+}
+
+.hpBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #b71c1c 0%, #e53935 40%, #ff5252 100%);
+  transition: width 0.3s ease;
+  border-radius: 9px;
+  box-shadow: 0 0 8px rgba(229, 57, 53, 0.4);
+}
+
+.hpControls {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.hpBtn {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+.hpBtn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-gold);
+}
+
+/* ---- DEATH SAVES ---- */
+.deathSavesBox {
+  background: var(--bg-secondary);
+  border: 2px solid #e53935;
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  animation: pulseWarning 2s infinite;
+}
+
+@keyframes pulseWarning {
+  0%  { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(229, 57, 53, 0); }
+  100%{ box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+}
+
+.dsTitle {
+  font-family: var(--font-heading);
+  color: #e53935;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.dsRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.dsCircles {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.dsCircle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+  cursor: pointer;
+  background: var(--bg-dark);
+  transition: all var(--transition-fast);
+}
+.dsCircle:hover { transform: scale(1.15); }
+
+.dsCircle.dsSuccess {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 6px rgba(214,158,46,0.5);
+}
+
+.dsCircle.dsFailure {
+  background: #e53935;
+  border-color: #e53935;
+  box-shadow: 0 0 6px rgba(229,57,53,0.5);
+}
+
+/* ---- PROFICIENCY BONUS EDIT ---- */
+.profBonusEdit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.profBonusLabel {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex: 1;
+}
+
+.profBonusInput {
+  width: 44px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  color: var(--color-gold-light);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem;
+  outline: none;
+}
+
+/* ---- SPELL SLOTS ---- */
+.spellSlotsBox {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-highlight);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: inset 0 0 15px rgba(214, 158, 46, 0.04), var(--shadow-md);
+}
+
+.slotsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.slotLevel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 0.5rem;
+  border-radius: var(--radius-md);
+  min-width: 55px;
+}
+
+.slotLevelNumber {
+  font-family: var(--font-heading);
+  color: var(--color-gold);
+  font-size: 0.75rem;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.5px;
+}
+
+.slotRemaining {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.slotBubbles {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.slotBubble {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-gold);
+  background: transparent;
+  box-shadow: inset 0 0 3px rgba(0,0,0,0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.slotBubble:hover { transform: scale(1.25); }
+
+.slotBubble.filled {
+  background: var(--color-gold);
+  box-shadow: 0 0 6px var(--color-gold-light);
+}
+
+.restoreAllBtn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  margin-top: 0.3rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.restoreAllBtn:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+  background: rgba(214, 158, 46, 0.1);
+}
+
+.slotsInfo {
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.slotsHelp {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ===================================================
+   TABS – Ataques, Habilidades, Magias, Inventário
+   =================================================== */
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 1rem;
+}
+
+.tabsNav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--color-gold);
+  overflow-x: auto;
+}
+
+.tabBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+}
+.tabBtn:hover {
+  background: rgba(214, 158, 46, 0.08);
+  color: var(--color-gold-light);
+}
+
+.tabBtn.active {
+  background: var(--color-gold);
+  color: #000;
+  font-weight: bold;
+}
+
+.tabContentArea {
+  background: var(--bg-secondary);
+  padding: 1.5rem;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  border: 1px solid var(--border-color);
+  border-top: none;
+  box-shadow: var(--shadow-sm);
+  min-height: 350px;
+}
+
+/* ===================================================
+   RESPONSIVE
+   =================================================== */
+@media (max-width: 900px) {
+  .coreStatsGrid {
+    grid-template-columns: 1fr;
+  }
+  .attributesCol {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .attributeBox {
+    width: calc(33% - 1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .sheetHeader {
+    flex-direction: column;
+    text-align: center;
+  }
+  .nameRow {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .characterName {
+    font-size: 2.2rem;
+  }
+}

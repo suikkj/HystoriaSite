@@ -51,7 +51,7 @@ const LoginForm = ({ onSwitch }) => {
                 <PasswordInput value={senha} onChange={(e) => setSenha(e.target.value)} />
                 <button type="submit" className={styles.btn} disabled={status === 'loading'}>Entrar</button>
                 <div className={styles.switchLink}>
-                    <p>Não tem uma conta? <a onClick={onSwitch}>Registre-se</a></p>
+                    <p>Não tem uma conta? <span style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}} onClick={onSwitch}>Registre-se</span></p>
                 </div>
             </form>
         </div>
@@ -94,7 +94,7 @@ const RegistroForm = ({ onSwitch }) => {
                 <PasswordInput name="senha" value={formData.senha} onChange={handleChange} />
                 <PasswordInput name="confirmaSenha" value={formData.confirmaSenha} onChange={handleChange} placeholder="Confirmar Senha" />
                 <button type="submit" className={styles.btn} disabled={status === 'loading'}>Registrar</button>
-                <div className={styles.switchLink}><p>Já tem uma conta? <a onClick={onSwitch}>Faça o login</a></p></div>
+                <div className={styles.switchLink}><p>Já tem uma conta? <span style={{color: 'blue', cursor: 'pointer', textDecoration: 'underline'}} onClick={onSwitch}>Faça o login</span></p></div>
             </form>
         </div>
     );

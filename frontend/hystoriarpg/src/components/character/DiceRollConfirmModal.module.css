@@ -1,0 +1,212 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 2px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: 380px;
+  max-width: 90vw;
+  box-shadow: 0 0 40px rgba(214, 158, 46, 0.2), inset 0 0 60px rgba(0,0,0,0.4);
+  animation: slideUp 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  background: linear-gradient(180deg, rgba(214, 158, 46, 0.15) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(214, 158, 46, 0.3);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-gold-light);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.6rem;
+  cursor: pointer;
+  padding: 0 0.3rem;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+.closeBtn:hover { color: var(--color-gold); }
+
+.bonusSection {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bonusRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+}
+
+.bonusLabel {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.bonusValue {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.bonusRow.total {
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.3rem;
+  padding-top: 0.6rem;
+}
+
+.totalValue {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--color-gold-light);
+}
+
+.extraBonusSection {
+  padding: 0 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.extraLabel {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.extraInput {
+  width: 100%;
+  padding: 0.5rem 0.8rem;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: center;
+  outline: none;
+  transition: border-color var(--transition-fast);
+  box-sizing: border-box;
+}
+.extraInput:focus {
+  border-color: var(--color-gold);
+}
+.extraInput::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.5;
+}
+
+.finalBonus {
+  padding: 0.8rem 1.2rem;
+  text-align: center;
+  background: rgba(214, 158, 46, 0.08);
+  border-top: 1px solid rgba(214, 158, 46, 0.2);
+}
+
+.finalLabel {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-gold-light);
+  letter-spacing: 0.5px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  padding: 1rem 1.2rem;
+  background: rgba(0,0,0,0.2);
+}
+
+.cancelBtn {
+  flex: 1;
+  padding: 0.6rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cancelBtn:hover {
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+}
+
+.rollBtn {
+  flex: 2;
+  padding: 0.6rem 1rem;
+  background: linear-gradient(180deg, var(--color-gold) 0%, #b8860b 100%);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  color: #000;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 10px rgba(214, 158, 46, 0.3);
+}
+.rollBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(214, 158, 46, 0.5);
+}
+.rollBtn:active {
+  transform: translateY(0);
+}
+
+.diceIcon {
+  font-size: 1.2rem;
+}

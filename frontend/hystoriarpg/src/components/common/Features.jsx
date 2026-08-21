@@ -14,12 +14,12 @@ const featuresData = [
   {
     icon: <FaMapMarkedAlt />,
     title: "Gerencie Campanhas",
-    description: "Organize suas aventuras, convide jogadores, crie NPCs e mantenha notas da sessão para que nada se perca durante a jornada."
+    description: "Organize suas aventuras de D&D 5e (2024), convide jogadores, crie NPCs e mantenha notas da sessão para que nada se perca durante a jornada."
   },
   {
     icon: <FaBookOpen />,
     title: "Grimório de Magias",
-    description: "Um compêndio de magias de Tormenta 20, com filtros e busca para encontrar rapidamente o que você precisa no calor da batalha."
+    description: "Um compêndio de magias atualizado do D&D 5e (2024), com filtros e busca para encontrar rapidamente o que você precisa no calor da batalha."
   }
 ];
 

@@ -4,8 +4,8 @@ import React from 'react';
 import styles from './HomePage.module.css';
 
 // Importa os componentes da página
-import ImageCarousel from '../components/ImageCarousel';
-import Features from '../components/Features';
+import ImageCarousel from '../components/common/ImageCarousel';
+import Features from '../components/common/Features';
 // O Footer agora está no Layout, então não precisamos dele aqui
 
 function HomePage() {

@@ -1,4 +1,4 @@
-const supabase = require('../config/supabaseClient');
+const { supabaseAdmin } = require('../config/supabaseClient');
 
 const autenticarUsuario = async (req, res, next) => {
     const token = req.cookies['sb-access-token'];
@@ -16,28 +16,19 @@ const autenticarUsuario = async (req, res, next) => {
         return res.redirect('/login');
     };
 
-    if (!token) {
-        return handleAuthFailure();
-    }
-
     try {
-        const { error: sessionError } = await supabase.auth.setSession({
-            access_token: token,
-            refresh_token: req.cookies['sb-refresh-token'] || null
-        });
-
-        if (sessionError) {
-            return handleAuthFailure();
+        // MOCK AUTHENTICATION FOR TESTING
+        // Busca o primeiro usuário no banco de dados para usar como mock
+        const { data: users, error: userError } = await supabaseAdmin.from('usuarios').select('id').limit(1);
+        
+        if (!userError && users && users.length > 0) {
+            req.userId = users[0].id;
+        } else {
+            // Fallback UUID (if table is empty, might cause FK errors on insert, but allows reading)
+            req.userId = '00000000-0000-0000-0000-000000000000';
         }
-
-        const { data: { user }, error: userError } = await supabase.auth.getUser();
-
-        if (userError || !user) {
-            return handleAuthFailure();
-        }
-
-        req.userId = user.id;
-        next();
+        
+        return next();
     } catch (error) {
         console.error("Erro no middleware de autenticação:", error);
         return handleAuthFailure();

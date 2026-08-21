@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../redux/authSlice';
-import axios from 'axios';
+import { logout } from '../../redux/authSlice';
+import apiClient from '../../lib/apiClient';
 import styles from './Header.module.css';
 
 function Header() {
@@ -12,7 +12,7 @@ function Header() {
   const handleLogout = async () => {
     // ... (lógica do logout não muda)
     try {
-      await axios.post('http://localhost:3000/auth/logout', {}, { withCredentials: true });
+      await apiClient.post('/auth/logout');
       dispatch(logout());
       // No futuro, podemos querer navegar para '/login' aqui
     } catch (error) {

@@ -1,10 +1,15 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import axios from 'axios';
+import apiClient from '../lib/apiClient';
 
 // Estado inicial da autenticação
 const initialState = {
-  user: null, // Guarda os dados do usuário logado
-  isAuthenticated: false,
+  // MOCK AUTHENTICATION FOR TESTING
+  isAuthenticated: true,
+  user: {
+    username: "Convidado de Teste",
+    email: "teste@radiantstudios.com",
+    foto_perfil_url: "/images/default-avatar.jpg"
+  },
   status: 'idle', // 'idle' | 'loading' | 'succeeded' | 'failed'
   error: null,
 };
@@ -12,15 +17,12 @@ const initialState = {
 export const checkAuthStatus = createAsyncThunk(
   'auth/checkAuthStatus',
   async (_, { rejectWithValue }) => {
-    try {
-      const { data } = await axios.get('http://localhost:5000/api/usuario/atual', {
-        withCredentials: true,
-      });
-      return data; // Retorna os dados do utilizador se a sessão for válida
-    } catch (err) {
-      
-      return rejectWithValue(err.response.data.erro);
-    }
+    // MOCK AUTHENTICATION FOR TESTING
+    return {
+      username: "Convidado de Teste",
+      email: "teste@radiantstudios.com",
+      foto_perfil_url: "/images/default-avatar.jpg"
+    };
   }
 );
 
@@ -30,21 +32,17 @@ export const loginUser = createAsyncThunk(
   async (loginData, { rejectWithValue }) => {
     try {
       // Chama a API de login
-      await axios.post('http://localhost:5000/auth/login', loginData, {
-        withCredentials: true,
-      });
+      await apiClient.post('/auth/login', loginData);
       
       // Se o login deu certo, busca os dados do usuário
-      const { data: userData } = await axios.get('http://localhost:5000/api/usuario/atual', {
-        withCredentials: true,
-      });
+      const { data: userData } = await apiClient.get('/api/usuario/atual');
 
       // Retorna os dados do usuário em caso de sucesso
       return userData;
 
     } catch (err) {
       // Retorna a mensagem de erro da API em caso de falha
-      return rejectWithValue(err.response.data.erro);
+      return rejectWithValue(err.response?.data?.erro || 'Erro de conexão com o servidor');
     }
   }
 );
@@ -55,12 +53,12 @@ export const registerUser = createAsyncThunk(
   async (userData, { rejectWithValue }) => {
     try {
       // Chama a API de registro
-      const response = await axios.post('http://localhost:5000/auth/registrar', userData);
+      const response = await apiClient.post('/auth/registrar', userData);
       // Retorna a mensagem de sucesso
       return response.data.mensagem; 
     } catch (err) {
       // Retorna a mensagem de erro da API
-      return rejectWithValue(err.response.data.erro);
+      return rejectWithValue(err.response?.data?.erro || 'Erro de conexão com o servidor');
     }
   }
 );

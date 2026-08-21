@@ -3,9 +3,9 @@ import { Carousel } from 'react-responsive-carousel';
 import "react-responsive-carousel/lib/styles/carousel.min.css"; 
 
 import styles from './ImageCarousel.module.css';
-import imagemFichas from '../assets/images/imagem01.jpg';
-import imagemCampanhas from '../assets/images/imagem02.jpg';
-import imagemRolagem from '../assets/images/imagem03.png';
+import imagemFichas from '../../assets/images/imagem01.jpg';
+import imagemCampanhas from '../../assets/images/imagem02.jpg';
+import imagemRolagem from '../../assets/images/imagem03.png';
 
 const carouselItems = [
   { 

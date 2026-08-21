@@ -1,44 +1,26 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import styles from './FichasPage.module.css'; // Importa o nosso novo estilo
-import { FaTrash } from 'react-icons/fa'; // Ícone de lixo
-import LoadingSpinner from '../components/LoadingSpinner'; // Importa o componente de loading
+import { useGetFichasQuery, useDeleteFichaMutation } from '../redux/api/fichasApi';
+import styles from './FichasPage.module.css';
+import { FaTrash } from 'react-icons/fa';
+import LoadingSpinner from '../components/common/LoadingSpinner';
 
 function FichasPage() {
-  const [fichas, setFichas] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    const fetchFichas = async () => {
-      try {
-        const response = await axios.get('http://localhost:5000/api/fichas', {
-          withCredentials: true,
-        });
-        setFichas(response.data);
-      } catch (err) {
-        setError('Falha ao carregar as fichas. Por favor, tente fazer o login novamente.');
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchFichas();
-  }, []);
+  const { data: fichas = [], isLoading, error } = useGetFichasQuery();
+  const [deleteFicha] = useDeleteFichaMutation();
 
   const handleDelete = async (fichaId) => {
     if (!window.confirm('Tem a certeza de que deseja apagar esta ficha? Esta ação é irreversível.')) return;
     try {
-      await axios.delete(`http://localhost:5000/api/fichas/${fichaId}`, { withCredentials: true });
-      setFichas(fichas.filter(f => f.id !== fichaId));
+      await deleteFicha(fichaId).unwrap();
     } catch (err) {
       alert('Erro ao apagar a ficha.');
     }
   };
 
-  if (loading) return <LoadingSpinner />; // <-- USA O SPINNER EM VEZ DO TEXTO
+  if (isLoading) return <LoadingSpinner />;
   
-  if (error) return <div style={{ color: 'red' }}>{error}</div>;
+  if (error) return <div style={{ color: '#e53935' }}>Falha ao carregar as fichas. Por favor, tente fazer o login novamente.</div>;
 
   return (
     <main className={styles.main}>
@@ -54,21 +36,22 @@ function FichasPage() {
                 <div className={styles.fotoContainer}>
                   <img 
                     src={ficha.foto_personagem || '/images/default-avatar.jpg'} 
-                    alt={`Foto de ${ficha.nome}`} 
+                    alt={`Foto de ${ficha.name}`} 
                     className={styles.fotoPersonagem}
                   />
                 </div>
                 <div className={styles.cardInfo}>
-                  <h3 className={styles.nomePersonagem}>{ficha.nome}</h3>
+                  <h3 className={styles.nomePersonagem}>{ficha.name}</h3>
                   <span className={styles.classePersonagem}>
-                    {ficha.classes[0]?.nome || 'Classe'} - Nível {ficha.nivel}
+                    {ficha.classes && ficha.classes.length > 0 ? ficha.classes[0].name : 'Classe Desconhecida'} - Nível {ficha.level}
                   </span>
                 </div>
               </Link>
               <button 
                 className={styles.deleteIcon} 
                 onClick={(e) => {
-                  e.stopPropagation(); // Impede que o clique no botão ative o link do card
+                  e.stopPropagation();
+                  e.preventDefault();
                   handleDelete(ficha.id);
                 }}
                 title="Apagar Ficha"

@@ -1,25 +1,45 @@
-
 # Dependencies
-/node_modules
-/backend/node_modules
-/frontend/hystoriarpg/node_modules
+node_modules/
+frontend/hystoriarpg/node_modules/
 
-# Environment variables
+# Environment variables / secrets
 .env
+.env.*
+.env*.local
 backend/.env
 frontend/hystoriarpg/.env
 
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+crash-*
 
 # Build output
-/build
-/dist
+dist/
+build/
+*.pyc
 
-# Other
+# Java / Gradle
+.gradle/
+
+# Python
+__pycache__/
+
+# Google Firebase / service accounts
+google-services.json
+**/firebase-adminsdk*.json
+
+# Keys / certs
+*.pem
+*.serviceaccount*.json
+
+# Power BI
+*.pbit
+*.pbix
+
+# OS
 .DS_Store
 Thumbs.db

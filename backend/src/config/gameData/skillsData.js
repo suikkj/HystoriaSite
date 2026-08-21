@@ -1,0 +1,21 @@
+// Perícias fixas do D&D 5e (2024)
+module.exports = {
+  "Acrobacia":         { ability: "DES" },
+  "Lidar com Animais": { ability: "SAB" },
+  "Arcanismo":         { ability: "INT" },
+  "Atletismo":         { ability: "FOR" },
+  "Enganação":         { ability: "CAR" },
+  "História":          { ability: "INT" },
+  "Intuição":          { ability: "SAB" },
+  "Intimidação":       { ability: "CAR" },
+  "Investigação":      { ability: "INT" },
+  "Medicina":          { ability: "SAB" },
+  "Natureza":          { ability: "INT" },
+  "Percepção":         { ability: "SAB" },
+  "Atuação":           { ability: "CAR" },
+  "Persuasão":         { ability: "CAR" },
+  "Religião":          { ability: "INT" },
+  "Prestidigitação":   { ability: "DES" },
+  "Furtividade":       { ability: "DES" },
+  "Sobrevivência":     { ability: "SAB" },
+};
